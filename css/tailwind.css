@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* --------------------------------------------------
+   Custom base styles (safe only)
+-------------------------------------------------- */
+@layer base {
+  html {
+    direction: rtl;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+  }
+}
+
+/* --------------------------------------------------
+   Custom components (optional – scoped)
+-------------------------------------------------- */
+@layer components {
+  .btn-primary {
+    @apply px-6 py-3 rounded-xl font-semibold bg-book-gold text-book-bg hover:opacity-90 transition;
+  }
+}
+
+/* --------------------------------------------------
+   Custom utilities (animations only if needed)
+-------------------------------------------------- */
+@layer utilities {
+  .text-shadow-gold {
+    text-shadow: 0 0 12px rgba(212, 175, 55, 0.6);
+  }
+}
