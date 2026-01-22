@@ -1767,3 +1767,32 @@ body {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
+
+/* Mobile Optimization */
+@media (max-width: 768px) {
+    /* Reduce blur load on mobile to fix lag */
+    .blur-\[120px\], .blur-\[100px\], .blur-3xl, .backdrop-blur-xl {
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        filter: blur(20px) !important;
+    }
+    
+    /* Disable expensive floating animations on mobile */
+    .animate-float-1, .animate-float-2 {
+        animation: none !important;
+    }
+
+    /* Simplify scroll animations */
+    .animate-on-scroll {
+        opacity: 1 !important;
+        transform: none !important;
+        filter: none !important;
+        transition: none !important;
+    }
+
+    /* Fix heavy shadows */
+    .shadow-\[0_0_60px_rgba\(212\,175\,55\,0\.3\)\], 
+    .shadow-\[0_0_60px_rgba\(139\,111\,71\,0\.3\)\] {
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2) !important;
+    }
+}

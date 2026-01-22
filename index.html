@@ -13,6 +13,32 @@
     <link rel="stylesheet" href="css/main.css">
   
 
+    <style>
+        /* Mobile Performance Optimizations */
+        @media (max-width: 768px) {
+            /* Reduce backdrop blur intensity */
+            .backdrop-blur-xl {
+                -webkit-backdrop-filter: blur(8px) !important;
+                backdrop-filter: blur(8px) !important;
+            }
+            
+            /* Reduce background blob blur radius */
+            .blur-\[120px\] {
+                filter: blur(60px) !important;
+            }
+            .blur-\[100px\] {
+                filter: blur(50px) !important;
+            }
+            .blur-3xl {
+                filter: blur(30px) !important;
+            }
+            .blur-2xl {
+                filter: blur(20px) !important;
+            }
+
+            /* Disable some heavy animations or reduce their cost if needed */
+        }
+    </style>
   </head>
 <body class="min-h-screen bg-[#0A0908] text-[#F5F3F0] font-['Cairo'] overflow-x-hidden selection:bg-[#8B6F47]/30 selection:text-[#F5F3F0]">
     
@@ -253,10 +279,7 @@
                 <!-- Main form card -->
                 <div class="relative bg-gradient-to-br from-[#8B6F47]/20 to-[#D4AF37]/10 backdrop-blur-xl border border-[#8B6F47]/30 rounded-3xl p-8 md:p-12 shadow-[0_0_60px_rgba(139,111,71,0.3)] animate-on-scroll">
                     
-                    <!-- Iframe for hidden submission -->
-                    <iframe name="hidden_iframe" id="hidden_iframe" style="display:none;"></iframe>
-
-                    <form id="orderForm" class="space-y-6" method="POST" action="https://script.google.com/macros/s/AKfycbyoOzRh2gNuEhQzT4NkHWvE2MOznIHxS2epK_XGHectKN34NrkAAEI77BHyJZkMSSAy/exec" target="hidden_iframe">
+                    <form id="orderForm" class="space-y-6">
                         
                         <!-- Full Name -->
                         <div>
@@ -1198,10 +1221,10 @@ function normalizePhone(phone) {
 
     <!-- Custom Scripts -->
     <script>
-        document.getElementById('orderForm').addEventListener('submit', function(e) {
-            // DO NOT preventDefault() -> let the form submit to the iframe
+        document.getElementById('orderForm').addEventListener('submit', async function(e) {
+            e.preventDefault(); // Prevent default submission
             
-            // 1. تجميع البيانات للواتساب
+            // 1. UI Updates
             const btn = document.getElementById('submitBtn');
             const btnText = document.getElementById('btnText');
             const loadingIcon = document.getElementById('loadingIcon');
@@ -1218,37 +1241,54 @@ function normalizePhone(phone) {
             const address = document.getElementById('address').value;
             const quantity = document.getElementById('quantity').value;
             const timestamp = new Date().toLocaleString('ar-EG');
-
-            // 2. تجهيز رسالة واتساب
+            
+            // 2. Prepare WhatsApp Message (Safe Encoding)
+            // Using encodeURIComponent is CRITICAL for preventing broken links with special chars like &, ?, #
             const waNumber = "201094060875";
-            const message = `*طلب جديد: كتاب أيّهما أنا*%0a` +
-                            `---------------------------%0a` +
-                            `👤 *الاسم:* ${name}%0a` +
-                            `📱 *الهاتف:* ${phone}%0a` +
-                            `📍 *العنوان:* ${address}%0a` +
-                            `📘 *الكمية:* ${quantity} نسخة%0a` +
-                            (email ? `📧 *الإيميل:* ${email}%0a` : "") +
-                            `---------------------------%0a` +
-                            `📅 ${timestamp}`;
-
+            const rawMessage = `*طلب جديد: كتاب أيّهما أنا*\n` +
+                               `---------------------------\n` +
+                               `👤 *الاسم:* ${name}\n` +
+                               `📱 *الهاتف:* ${phone}\n` +
+                               `📍 *العنوان:* ${address}\n` +
+                               `📘 *الكمية:* ${quantity} نسخة\n` +
+                               (email ? `📧 *الإيميل:* ${email}\n` : "") +
+                               `---------------------------\n` +
+                               `📅 ${timestamp}`;
+            
+            const message = encodeURIComponent(rawMessage);
             const waURL = `https://wa.me/${waNumber}?text=${message}`;
 
-            // 3. تأخير بسيط (1.5 ثانية) عشان الفورم يلحق يتبعت للشيت قبل ما نفتح واتساب
-            setTimeout(() => {
-                window.open(waURL, '_blank');
-                
-                // Reset UI
-                btn.disabled = false;
-                btnText.textContent = 'إتمام الطلب الآن';
-                document.getElementById('btnIcon').classList.remove('hidden');
-                loadingIcon.classList.add('hidden');
-                
-                // Success Message
-                formMessage.classList.remove('hidden');
-                formMessage.textContent = 'تم تسجيل طلبك وتحويلك لواتساب للتأكيد!';
-            }, 1500);
-        });
+            // 3. Send to Google Sheets with Timeout Safety
+            // If Google Sheets takes longer than 4 seconds, we proceed to WhatsApp anyway
+            const scriptURL = 'https://script.google.com/macros/s/AKfycbyoOzRh2gNuEhQzT4NkHWvE2MOznIHxS2epK_XGHectKN34NrkAAEI77BHyJZkMSSAy/exec';
+            const formData = new FormData(this);
+            
+            const submitToSheet = fetch(scriptURL, { method: 'POST', body: formData, mode: 'no-cors' });
+            
+            // Timeout promise that resolves after 4 seconds
+            const timeoutPromise = new Promise((resolve) => {
+                setTimeout(() => resolve('timeout'), 4000);
+            });
 
+            try {
+                // Race between the fetch and the timeout
+                await Promise.race([submitToSheet, timeoutPromise]);
+                
+                // 4. Redirect mechanism
+                formMessage.classList.remove('hidden');
+                formMessage.innerHTML = 'تم تسجيل الطلب! جاري التحويل للواتساب...';
+                
+                // Small delay to ensure UI updates before redirect
+                setTimeout(() => {
+                    window.location.href = waURL;
+                }, 500);
+
+            } catch (error) {
+                console.error('Network Error or Timeout', error);
+                // Even if sheet fails, we MUST Send the user to WhatsApp to complete the order
+                window.location.href = waURL;
+            }
+        });
 
 
         // Review Modal Logic
@@ -1299,20 +1339,20 @@ function normalizePhone(phone) {
             const rating = document.querySelector('input[name="rating"]:checked')?.value || '5';
             const stars = '⭐'.repeat(parseInt(rating));
 
-            // Format WhatsApp Message
-            const message = `*تقييم جديد للكتاب*%0a` +
-                          `---------------------------%0a` +
-                          `👤 *الاسم:* ${name}%0a` +
-                          `⭐ *التقييم:* ${stars} (${rating}/5)%0a` +
-                          `📝 *الرأي:* ${text}%0a` +
+            // Format WhatsApp Message (Safe Encoding)
+            const rawMessage = `*تقييم جديد للكتاب*\n` +
+                          `---------------------------\n` +
+                          `👤 *الاسم:* ${name}\n` +
+                          `⭐ *التقييم:* ${stars} (${rating}/5)\n` +
+                          `📝 *الرأي:* ${text}\n` +
                           `---------------------------`;
 
-            // WhatsApp URL (using same number as order form)
+            const message = encodeURIComponent(rawMessage);
             const waNumber = "201094060875";
             const waURL = `https://wa.me/${waNumber}?text=${message}`;
 
-            // Open in new tab (background-like behavior for user context)
-            window.open(waURL, '_blank');
+            // Use location.href for reliable mobile redirection
+            window.location.href = waURL;
             
             // Close modal after brief delay
             setTimeout(() => {
