@@ -1574,6 +1574,16 @@
                 document.getElementById('reviewForm').reset();
             }, 1000);
         }
+
+        // WhatsApp Click Tracking
+        document.querySelectorAll('a[href*="wa.me"]').forEach(link => {
+            link.addEventListener('click', () => {
+                fbq('track', 'Contact', {
+                    content_name: 'WhatsApp Click',
+                    content_category: 'Communication'
+                });
+            });
+        });
     </script>
 </body>
 
