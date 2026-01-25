@@ -1584,6 +1584,19 @@
                 });
             });
         });
+
+        // InitiateCheckout Tracking (Fires once on first form interaction)
+        const orderFormInputs = document.querySelectorAll('#orderForm input, #orderForm textarea, #orderForm select');
+        let checkoutInitiated = false;
+
+        orderFormInputs.forEach(input => {
+            input.addEventListener('focus', () => {
+                if (!checkoutInitiated) {
+                    fbq('track', 'InitiateCheckout');
+                    checkoutInitiated = true;
+                }
+            });
+        });
     </script>
 </body>
 
