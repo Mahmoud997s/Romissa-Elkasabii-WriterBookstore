@@ -51,7 +51,7 @@
         !function (f, b, e, v, n, t, s) {
             if (f.fbq) return; n = f.fbq = function () {
                 n.callMethod ?
-                n.callMethod.apply(n, arguments) : n.queue.push(arguments)
+                    n.callMethod.apply(n, arguments) : n.queue.push(arguments)
             };
             if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0';
             n.queue = []; t = b.createElement(e); t.async = !0;
@@ -1446,6 +1446,14 @@
             const address = document.getElementById('address').value;
             const quantity = document.getElementById('quantity').value;
             const timestamp = new Date().toLocaleString('ar-EG');
+
+            // Track Lead Event
+            fbq('track', 'Lead', {
+                value: 250 * quantity,
+                currency: 'EGP',
+                content_name: 'Book: أيّهما أنا',
+                num_items: quantity
+            });
 
             // 2. Prepare WhatsApp Message (Safe Encoding)
             // Using encodeURIComponent is CRITICAL for preventing broken links with special chars like &, ?, #
