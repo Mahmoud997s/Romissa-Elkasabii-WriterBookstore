@@ -421,6 +421,15 @@
                                     customInput.value = '';
                                 }
                             }
+
+                            function togglePaymentInfo(radio) {
+                                const infoBox = document.getElementById('vodafoneInfo');
+                                if (radio.value === 'vodafone') {
+                                    infoBox.classList.remove('hidden');
+                                } else {
+                                    infoBox.classList.add('hidden');
+                                }
+                            }
                         </script>
 
                         <!-- Submit Button -->
@@ -1445,14 +1454,20 @@
             const email = document.getElementById('email').value;
             const address = document.getElementById('address').value;
             const quantity = document.getElementById('quantity').value;
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
             const timestamp = new Date().toLocaleString('ar-EG');
+
+            const paymentText = paymentMethod === 'vodafone'
+                ? '💳 *طريقة الدفع:* فودافون كاش (سأرسل التحويل)'
+                : '🏠 *طريقة الدفع:* عند الاستلام';
 
             // Track Lead Event
             fbq('track', 'Lead', {
                 value: 250 * quantity,
                 currency: 'EGP',
                 content_name: 'Book: أيّهما أنا',
-                num_items: quantity
+                num_items: quantity,
+                payment_type: paymentMethod // Track payment type in Pixel
             });
 
             // 2. Prepare WhatsApp Message (Safe Encoding)
@@ -1464,6 +1479,7 @@
                 `📱 *الهاتف:* ${phone}\n` +
                 `📍 *العنوان:* ${address}\n` +
                 `📘 *الكمية:* ${quantity} نسخة\n` +
+                `${paymentText}\n` +
                 (email ? `📧 *الإيميل:* ${email}\n` : "") +
                 `---------------------------\n` +
                 `📅 ${timestamp}`;
