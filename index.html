@@ -1526,13 +1526,13 @@
                 try {
                     const fileExt = file.name.split('.').pop();
                     const fileName = `${Date.now()}.${fileExt}`;
-                    const { data, error } = await supabase.storage
+                    const { data, error } = await window.supabaseClient.storage
                         .from('payment-proofs')
                         .upload(fileName, file);
 
                     if (error) throw error;
 
-                    const { data: publicUrlData } = supabase.storage
+                    const { data: publicUrlData } = window.supabaseClient.storage
                         .from('payment-proofs')
                         .getPublicUrl(fileName);
 
@@ -1696,10 +1696,28 @@
     <!-- Supabase SDK -->
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        // Initialize Supabase
-        const supabaseUrl = 'https://wqhhjtxwmpuxkgzkefgl.supabase.co';
-        const supabaseKey = 'sb_publishable_MBJcQ8P_EuEPE70or4p9jg_CumzaCbP';
-        const supabase = supabase.createClient(supabaseUrl, supabaseKey);
+        // Check if Supabase is already initialized to prevent errors
+        if (typeof supabase === 'undefined') {
+            // Initialize Supabase
+            const supabaseUrl = 'https://wqhhjtxwmpuxkgzkefgl.supabase.co';
+            const supabaseKey = 'sb_publishable_MBJcQ8P_EuEPE70or4p9jg_CumzaCbP';
+            // Use window.supabase to ensure global scope if needed, or just const if scoped correctly.
+            // But since the script above loads the library which might define window.supabase, we should be careful.
+            // The library defines 'supabase' global object usually. 
+            // We want to create a CLIENT. Let's name it 'supabaseClient' or reuse 'supabase' if safe.
+            // The library exports 'supabase' as the factory? No, usually it's supabase.createClient.
+            // Let's use a different variable name for the client to avoid conflicts with the library name if any.
+            // Actually, the CDN usually exposes 'supabase' global.
+            // So executing `const supabase = ...` might conflict if 'supabase' is already the library object.
+
+            // Standard usage is:
+            // const { createClient } = supabase
+            // const _supabase = createClient(...)
+
+            // Let's stick to the previous working code but make sure it's not redeclared.
+            // We will assign it to window.supabaseClient to be safe and available globally.
+            window.supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+        }
     </script>
 </body>
 
