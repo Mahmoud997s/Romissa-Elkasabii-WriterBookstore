@@ -1289,95 +1289,96 @@
                 </div>
     </section>
 
-    <!--Review Modal-- >
-                            <div id="reviewModal" class="fixed inset-0 hidden font-['Tajawal']" aria-modal="true" role="dialog"
-                                style="z-index: 9999999;">
+    <!-- Review Modal -->
+    <div id="reviewModal" class="fixed inset-0 hidden font-['Tajawal']" aria-modal="true" role="dialog"
+        style="z-index: 9999999;">
 
-                                <!-- Flex Container for Centering -->
-    <div class="absolute inset-0 flex items-center justify-center p-4">
+        <!-- Flex Container for Centering -->
+        <div class="absolute inset-0 flex items-center justify-center p-4">
 
-        <!-- Backdrop with Blur Animation -->
-        <div id="modalBackdrop" class="absolute inset-0 bg-black transition-all duration-500 ease-out cursor-pointer"
-            style="background-color: rgba(0,0,0,0.8); backdrop-filter: blur(0px);" onclick="closeReviewModal()">
-        </div>
-
-        <!-- Modal Content -->
-        <!-- Removed fixed height 680px, changed to auto with max-height limits -->
-        <div id="modalContent"
-            class="relative w-full rounded-[32px] p-8 md:p-12 shadow-[0_0_100px_rgba(0,0,0,0.9)] overflow-y-auto flex flex-col items-center justify-center border opacity-0 scale-95 transition-all duration-500 ease-out"
-            style="background-color: #0d0d0d; border-color: rgba(212, 175, 55, 0.4); max-width: 680px; width: 100%; max-height: 90vh;">
-
-            <!-- Close Button -->
-            <button onclick="closeReviewModal()"
-                class="absolute transition-colors rounded-full p-2 group hover:bg-[#D4AF37]/10"
-                style="top: 20px; left: 20px; opacity: 0.7; z-index: 50;">
-                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-                    class="group-hover:rotate-90 transition-transform duration-300" style="color: #D4AF37;">
-                    <line x1="18" y1="6" x2="6" y2="18"></line>
-                    <line x1="6" y1="6" x2="18" y2="18"></line>
-                </svg>
-            </button>
-
-            <!-- Header -->
-            <div class="text-center mb-6 w-full">
-                <h3 class="text-3xl md:text-4xl font-bold mb-3" style="color: #D4AF37;">شاركنا برأيك</h3>
-                <p class="text-sm md:text-base" style="color: rgba(245, 243, 240, 0.5);">تجربتك تهمنا ورأيك يصنع
-                    فرقاً</p>
+            <!-- Backdrop with Blur Animation -->
+            <div id="modalBackdrop"
+                class="absolute inset-0 bg-black transition-all duration-500 ease-out cursor-pointer"
+                style="background-color: rgba(0,0,0,0.8); backdrop-filter: blur(0px);" onclick="closeReviewModal()">
             </div>
 
-            <form id="reviewForm" onsubmit="submitReview(event)" class="space-y-6 w-full max-w-lg">
+            <!-- Modal Content -->
+            <!-- Removed fixed height 680px, changed to auto with max-height limits -->
+            <div id="modalContent"
+                class="relative w-full rounded-[32px] p-8 md:p-12 shadow-[0_0_100px_rgba(0,0,0,0.9)] overflow-y-auto flex flex-col items-center justify-center border opacity-0 scale-95 transition-all duration-500 ease-out"
+                style="background-color: #0d0d0d; border-color: rgba(212, 175, 55, 0.4); max-width: 680px; width: 100%; max-height: 90vh;">
 
-                <!-- Rating Stars -->
-                <div class="flex justify-center flex-row-reverse gap-4 pb-2">
-                    <input type="radio" name="rating" id="star5" value="5" class="peer/5 hidden" required checked>
-                    <label for="star5"
-                        class="cursor-pointer text-4xl peer-checked/5:text-[#D4AF37] hover:text-[#D4AF37] peer-hover/5:text-[#D4AF37] transition-all hover:scale-110 duration-200"
-                        style="color: #2a2a2a;">★</label>
-
-                    <input type="radio" name="rating" id="star4" value="4" class="peer/4 hidden">
-                    <label for="star4"
-                        class="cursor-pointer text-4xl peer-checked/4:text-[#D4AF37] hover:text-[#D4AF37] peer-hover/4:text-[#D4AF37] peer-checked/5:text-[#D4AF37] peer-hover/5:text-[#D4AF37] transition-all hover:scale-110 duration-200"
-                        style="color: #2a2a2a;">★</label>
-
-                    <input type="radio" name="rating" id="star3" value="3" class="peer/3 hidden">
-                    <label for="star3"
-                        class="cursor-pointer text-4xl peer-checked/3:text-[#D4AF37] hover:text-[#D4AF37] peer-hover/3:text-[#D4AF37] peer-checked/4:text-[#D4AF37] peer-hover/4:text-[#D4AF37] peer-checked/5:text-[#D4AF37] peer-hover/5:text-[#D4AF37] transition-all hover:scale-110 duration-200"
-                        style="color: #2a2a2a;">★</label>
-
-                    <input type="radio" name="rating" id="star2" value="2" class="peer/2 hidden">
-                    <label for="star2"
-                        class="cursor-pointer text-4xl peer-checked/2:text-[#D4AF37] hover:text-[#D4AF37] peer-hover/2:text-[#D4AF37] peer-checked/3:text-[#D4AF37] peer-hover/3:text-[#D4AF37] peer-checked/4:text-[#D4AF37] peer-hover/4:text-[#D4AF37] peer-checked/5:text-[#D4AF37] peer-hover/5:text-[#D4AF37] transition-all hover:scale-110 duration-200"
-                        style="color: #2a2a2a;">★</label>
-
-                    <input type="radio" name="rating" id="star1" value="1" class="peer/1 hidden">
-                    <label for="star1"
-                        class="cursor-pointer text-4xl peer-checked/1:text-[#D4AF37] hover:text-[#D4AF37] peer-hover/1:text-[#D4AF37] peer-checked/2:text-[#D4AF37] peer-hover/2:text-[#D4AF37] peer-checked/3:text-[#D4AF37] peer-hover/3:text-[#D4AF37] peer-checked/4:text-[#D4AF37] peer-hover/4:text-[#D4AF37] peer-checked/5:text-[#D4AF37] peer-hover/5:text-[#D4AF37] transition-all hover:scale-110 duration-200"
-                        style="color: #2a2a2a;">★</label>
-                </div>
-
-                <!-- Inputs -->
-                <div class="space-y-5">
-                    <div class="group">
-                        <input type="text" id="reviewName" required placeholder="الاسم الكريم"
-                            class="w-full px-6 py-4 rounded-xl text-lg focus:outline-none transition-all text-center border"
-                            style="background-color: #050505; color: #F5F3F0; border-color: #333; caret-color: #D4AF37;">
-                    </div>
-
-                    <div class="group">
-                        <textarea id="reviewText" rows="4" required placeholder="اكتب تقييمك هنا..."
-                            class="w-full px-6 py-4 rounded-xl text-lg focus:outline-none transition-all resize-none text-center border"
-                            style="background-color: #050505; color: #F5F3F0; border-color: #333; caret-color: #D4AF37;"></textarea>
-                    </div>
-                </div>
-
-                <button type="submit"
-                    class="w-full py-4 rounded-xl font-bold text-lg hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.98]"
-                    style="background: linear-gradient(to right, #8B6F47, #D4AF37); color: #0A0908;">
-                    إرسال التقييم
+                <!-- Close Button -->
+                <button onclick="closeReviewModal()"
+                    class="absolute transition-colors rounded-full p-2 group hover:bg-[#D4AF37]/10"
+                    style="top: 20px; left: 20px; opacity: 0.7; z-index: 50;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        class="group-hover:rotate-90 transition-transform duration-300" style="color: #D4AF37;">
+                        <line x1="18" y1="6" x2="6" y2="18"></line>
+                        <line x1="6" y1="6" x2="18" y2="18"></line>
+                    </svg>
                 </button>
-            </form>
+
+                <!-- Header -->
+                <div class="text-center mb-6 w-full">
+                    <h3 class="text-3xl md:text-4xl font-bold mb-3" style="color: #D4AF37;">شاركنا برأيك</h3>
+                    <p class="text-sm md:text-base" style="color: rgba(245, 243, 240, 0.5);">تجربتك تهمنا ورأيك يصنع
+                        فرقاً</p>
+                </div>
+
+                <form id="reviewForm" onsubmit="submitReview(event)" class="space-y-6 w-full max-w-lg">
+
+                    <!-- Rating Stars -->
+                    <div class="flex justify-center flex-row-reverse gap-4 pb-2">
+                        <input type="radio" name="rating" id="star5" value="5" class="peer/5 hidden" required checked>
+                        <label for="star5"
+                            class="cursor-pointer text-4xl peer-checked/5:text-[#D4AF37] hover:text-[#D4AF37] peer-hover/5:text-[#D4AF37] transition-all hover:scale-110 duration-200"
+                            style="color: #2a2a2a;">★</label>
+
+                        <input type="radio" name="rating" id="star4" value="4" class="peer/4 hidden">
+                        <label for="star4"
+                            class="cursor-pointer text-4xl peer-checked/4:text-[#D4AF37] hover:text-[#D4AF37] peer-hover/4:text-[#D4AF37] peer-checked/5:text-[#D4AF37] peer-hover/5:text-[#D4AF37] transition-all hover:scale-110 duration-200"
+                            style="color: #2a2a2a;">★</label>
+
+                        <input type="radio" name="rating" id="star3" value="3" class="peer/3 hidden">
+                        <label for="star3"
+                            class="cursor-pointer text-4xl peer-checked/3:text-[#D4AF37] hover:text-[#D4AF37] peer-hover/3:text-[#D4AF37] peer-checked/4:text-[#D4AF37] peer-hover/4:text-[#D4AF37] peer-checked/5:text-[#D4AF37] peer-hover/5:text-[#D4AF37] transition-all hover:scale-110 duration-200"
+                            style="color: #2a2a2a;">★</label>
+
+                        <input type="radio" name="rating" id="star2" value="2" class="peer/2 hidden">
+                        <label for="star2"
+                            class="cursor-pointer text-4xl peer-checked/2:text-[#D4AF37] hover:text-[#D4AF37] peer-hover/2:text-[#D4AF37] peer-checked/3:text-[#D4AF37] peer-hover/3:text-[#D4AF37] peer-checked/4:text-[#D4AF37] peer-hover/4:text-[#D4AF37] peer-checked/5:text-[#D4AF37] peer-hover/5:text-[#D4AF37] transition-all hover:scale-110 duration-200"
+                            style="color: #2a2a2a;">★</label>
+
+                        <input type="radio" name="rating" id="star1" value="1" class="peer/1 hidden">
+                        <label for="star1"
+                            class="cursor-pointer text-4xl peer-checked/1:text-[#D4AF37] hover:text-[#D4AF37] peer-hover/1:text-[#D4AF37] peer-checked/2:text-[#D4AF37] peer-hover/2:text-[#D4AF37] peer-checked/3:text-[#D4AF37] peer-hover/3:text-[#D4AF37] peer-checked/4:text-[#D4AF37] peer-hover/4:text-[#D4AF37] peer-checked/5:text-[#D4AF37] peer-hover/5:text-[#D4AF37] transition-all hover:scale-110 duration-200"
+                            style="color: #2a2a2a;">★</label>
+                    </div>
+
+                    <!-- Inputs -->
+                    <div class="space-y-5">
+                        <div class="group">
+                            <input type="text" id="reviewName" required placeholder="الاسم الكريم"
+                                class="w-full px-6 py-4 rounded-xl text-lg focus:outline-none transition-all text-center border"
+                                style="background-color: #050505; color: #F5F3F0; border-color: #333; caret-color: #D4AF37;">
+                        </div>
+
+                        <div class="group">
+                            <textarea id="reviewText" rows="4" required placeholder="اكتب تقييمك هنا..."
+                                class="w-full px-6 py-4 rounded-xl text-lg focus:outline-none transition-all resize-none text-center border"
+                                style="background-color: #050505; color: #F5F3F0; border-color: #333; caret-color: #D4AF37;"></textarea>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full py-4 rounded-xl font-bold text-lg hover:shadow-[0_0_30px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:scale-[1.01] active:scale-[0.98]"
+                        style="background: linear-gradient(to right, #8B6F47, #D4AF37); color: #0A0908;">
+                        إرسال التقييم
+                    </button>
+                </form>
+            </div>
         </div>
-    </div>
     </div>
 
     <!-- JavaScript -->
