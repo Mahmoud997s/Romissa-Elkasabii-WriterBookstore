@@ -398,6 +398,55 @@
                             </div>
                         </div>
 
+
+                        <!-- Payment Method -->
+                        <div class="space-y-3">
+                            <label class="block text-sm font-medium text-[#F5F3F0]">طريقة الدفع *</label>
+
+                            <!-- Cash on Delivery -->
+                            <label
+                                class="flex items-center gap-3 p-4 rounded-xl bg-[#0A0908]/40 border border-[#8B6F47]/30 cursor-pointer hover:border-[#D4AF37] transition-all group">
+                                <input type="radio" name="paymentMethod" value="cash" checked
+                                    onchange="togglePaymentInfo(this)"
+                                    class="w-5 h-5 text-[#D4AF37] border-[#8B6F47] focus:ring-[#D4AF37] bg-transparent">
+                                <span class="text-[#F5F3F0] group-hover:text-[#D4AF37] transition-colors">الدفع عند
+                                    الاستلام</span>
+                            </label>
+
+                            <!-- Vodafone Cash -->
+                            <label
+                                class="flex items-center gap-3 p-4 rounded-xl bg-[#0A0908]/40 border border-[#8B6F47]/30 cursor-pointer hover:border-[#D4AF37] transition-all group">
+                                <input type="radio" name="paymentMethod" value="vodafone"
+                                    onchange="togglePaymentInfo(this)"
+                                    class="w-5 h-5 text-[#D4AF37] border-[#8B6F47] focus:ring-[#D4AF37] bg-transparent">
+                                <span class="text-[#F5F3F0] group-hover:text-[#D4AF37] transition-colors">فودافون كاش
+                                    (تحويل مسبق)</span>
+                            </label>
+
+                            <!-- Vodafone Cash Info (Hidden) -->
+                            <div id="vodafoneInfo"
+                                class="hidden p-4 rounded-xl bg-[#8B6F47]/10 border border-[#D4AF37]/30 animate-fade-in">
+                                <p class="text-sm text-[#F5F3F0]/80 mb-2">يرجى تحويل المبلغ على رقم المحفظة:</p>
+                                <div
+                                    class="flex items-center gap-3 bg-[#0A0908]/50 p-3 rounded-lg border border-[#8B6F47]/20">
+                                    <span class="font-mono text-lg text-[#D4AF37] dir-ltr">01026081052</span>
+                                    <button type="button" onclick="navigator.clipboard.writeText('01026081052')"
+                                        class="text-xs bg-[#D4AF37]/20 hover:bg-[#D4AF37]/30 text-[#D4AF37] px-2 py-1 rounded transition-colors">
+                                        نسخ
+                                    </button>
+                                </div>
+                                <div class="mt-4">
+                                    <label class="block text-sm font-medium text-[#F5F3F0] mb-2">صورة التحويل
+                                        (مطلوب)</label>
+                                    <input type="file" id="paymentProof" accept="image/*"
+                                        class="w-full text-sm text-[#F5F3F0] file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-[#D4AF37] file:text-[#0A0908] hover:file:bg-[#b08d44] transition-all cursor-pointer bg-[#0A0908]/30 rounded-xl border border-[#D4AF37]/20">
+                                </div>
+                                <p class="text-xs text-[#F5F3F0]/60 mt-3">
+                                    * سيتم إرفاق رابط الصورة مع رسالة الواتساب.
+                                </p>
+                            </div>
+                        </div>
+
                         <script>
                             function toggleCustomQuantity(select) {
                                 const customContainer = document.getElementById('customQuantityContainer');
