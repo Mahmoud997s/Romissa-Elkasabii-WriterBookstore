@@ -1597,7 +1597,34 @@
                 }
             }
 
-            // 2. Prepare WhatsApp Message (Safe Encoding)
+            // 2. Save Order to Supabase Database
+            try {
+                const { error: insertError } = await window.supabaseClient
+                    .from('orders')
+                    .insert([
+                        {
+                            name: name,
+                            phone: phone,
+                            email: email,
+                            address: address,
+                            quantity: quantity,
+                            payment_method: paymentMethod,
+                            receipt_url: receiptUrl // Will be empty string if Cash on Delivery
+                        }
+                    ]);
+
+                if (insertError) {
+                    console.error('Supabase Insert Error:', insertError);
+                    // We don't stop the process here, we just log it. 
+                    // The priority is sending the customer to WhatsApp.
+                } else {
+                    console.log('Order saved to Supabase successfully');
+                }
+            } catch (err) {
+                console.error('Unexpected error saving to Supabase:', err);
+            }
+
+            // 3. Prepare WhatsApp Message (Safe Encoding)
             // Using encodeURIComponent is CRITICAL for preventing broken links with special chars like &, ?, #
             const waNumber = "201094060875";
             const rawMessage = `*طلب جديد: كتاب أيّهما أنا*\n` +
