@@ -1570,6 +1570,17 @@
                     return;
                 }
 
+                // Check File Size (Limit to 5MB)
+                const maxSize = 5 * 1024 * 1024; // 5MB in bytes
+                if (file.size > maxSize) {
+                    alert('عذراً، حجم الصورة كبير جداً. يرجى اختيار صورة أقل من 5 ميجابايت.');
+                    btn.disabled = false;
+                    btnText.textContent = 'إتمام الطلب الآن';
+                    loadingIcon.classList.add('hidden');
+                    document.getElementById('btnIcon').classList.remove('hidden');
+                    return;
+                }
+
                 btnText.textContent = 'جاري رفع الصورة...';
 
                 try {
